@@ -1,7 +1,14 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PostController;
+use App\Http\Controllers\PrestasiController;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\UserController;
+
+Auth::routes([
+    'register' => false,
+    'reset'    => false,
+]);
 
 Route::get('/', function () {
     return view('welcome');
@@ -13,5 +20,14 @@ Route::get('/about', function () {
         'email' => 'tariqhifzh@gmail.com'
     ]);
 });
+Route::get('/prestasi', [PrestasiController::class, 'index'])->name('prestasi.index');
+Route::get('/prestasi/search', [PrestasiController::class, 'search'])->name('prestasi.search');
+Route::get('/prestasi/create', [PrestasiController::class, 'create'])->name('prestasi.create');
+Route::post('/prestasi', [PrestasiController::class, 'store'])->name('prestasi.store');
+Route::get('/prestasi/edit/{id}', [PrestasiController::class, 'edit'])->name('prestasi.edit');
+Route::put('/prestasi/{id}', [PrestasiController::class, 'update'])->name('prestasi.update');
+Route::delete('/prestasi/{id}', [PrestasiController::class, 'destroy'])->name('prestasi.destroy');
 
-Route::get('/posts', [PostController::class, 'index']);
+Route::resource('users', UserController::class)->except(['show']);
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
