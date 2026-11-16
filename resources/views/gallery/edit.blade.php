@@ -34,6 +34,19 @@
             </div>
 
             <div class="mb-3">
+                <label for="prestasi_id" class="form-label">Prestasi Terkait</label>
+                <select id="prestasi_id" name="prestasi_id" class="form-select">
+                    <option value="">-- Tidak terkait --</option>
+                    @foreach ($daftar_prestasi as $p)
+                        <option value="{{ $p->id }}"
+                            {{ old('prestasi_id', $gallery->prestasi_id) == $p->id ? 'selected' : '' }}>
+                            {{ $p->judul }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div class="mb-3">
                 <label for="picture" class="form-label">Gambar</label>
 
                 @if ($gallery->picture)

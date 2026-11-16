@@ -10,7 +10,7 @@ class PrestasiController extends Controller
 {
     public function __construct()
     {
-        $this->middleware('auth');
+        $this->middleware('auth')->except(['daftar', 'detail']);
     }
 
     public function index()
@@ -79,6 +79,7 @@ class PrestasiController extends Controller
             $validated['foto'] = $request->file('foto')->store('prestasi', 'public');
         }
 
+        $validated['prestasi_seo'] = Prestasi::buatSlug($validated['judul']);
         Prestasi::create($validated);
 
         return redirect()->route('prestasi.index')
@@ -115,6 +116,11 @@ class PrestasiController extends Controller
             $validated['foto'] = $request->file('foto')->store('prestasi', 'public');
         }
 
+        // Slug hanya dibuat ulang kalau judul berubah (URL lama tidak dirusak tanpa alasan)
+        if ($prestasi->judul !== $validated['judul']) {
+            $validated['prestasi_seo'] = Prestasi::buatSlug($validated['judul'], $prestasi->id);
+        }
+
         $prestasi->update($validated);
 
         return redirect()->route('prestasi.index')
@@ -134,5 +140,20 @@ class PrestasiController extends Controller
 
         return redirect()->route('prestasi.index')
             ->with('success', 'Prestasi berhasil dihapus.');
+    }
+
+    public function daftar()
+    {
+        $prestasis = Prestasi::orderBy('judul')->paginate(12);
+
+        return view('prestasi.daftar', compact('prestasis'));
+    }
+
+    public function detail($slug)
+    {
+        $prestasi = Prestasi::where('prestasi_seo', $slug)->firstOrFail();
+        $galeris  = $prestasi->galleries()->orderBy('id', 'desc')->paginate(6);
+
+        return view('prestasi.detail', compact('prestasi', 'galeris'));
     }
 }

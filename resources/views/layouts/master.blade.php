@@ -108,6 +108,14 @@
               </a>
             </li>
 
+            <!-- Daftar Prestasi (SEO) -->
+            <li class="menu-item {{ request()->routeIs('prestasi.daftar', 'prestasi.detail') ? 'active' : '' }}">
+              <a href="{{ route('prestasi.daftar') }}" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-collection"></i>
+                <div>Daftar Prestasi</div>
+              </a>
+            </li>
+
             <!-- Tambah Prestasi -->
             <!-- <li class="menu-item {{ request()->routeIs('prestasi.create') ? 'active' : '' }}">
               <a href="{{ route('prestasi.create') }}" class="menu-link">

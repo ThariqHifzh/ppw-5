@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Gallery;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use App\Models\Prestasi;
 
 class GalleryController extends Controller
 {
@@ -25,7 +26,9 @@ class GalleryController extends Controller
 
     public function create()
     {
-        return view('gallery.create');
+        $daftar_prestasi = Prestasi::orderBy('judul')->get();
+
+        return view('gallery.create', compact('daftar_prestasi'));
     }
 
     public function store(Request $request)
@@ -34,6 +37,7 @@ class GalleryController extends Controller
             'title'       => 'required|max:255',
             'description' => 'required',
             'picture'     => 'required|image|mimes:jpg,jpeg,png|max:2048',
+            'prestasi_id' => 'nullable|exists:prestasis,id',
         ]);
 
         $validated['picture'] = $this->simpanGambar($request);
@@ -46,7 +50,9 @@ class GalleryController extends Controller
 
     public function edit(Gallery $gallery)
     {
-        return view('gallery.edit', compact('gallery'));
+        $daftar_prestasi = Prestasi::orderBy('judul')->get();
+
+        return view('gallery.edit', compact('gallery', 'daftar_prestasi'));
     }
 
     public function update(Request $request, Gallery $gallery)
@@ -55,6 +61,7 @@ class GalleryController extends Controller
             'title'       => 'required|max:255',
             'description' => 'required',
             'picture'     => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'prestasi_id' => 'nullable|exists:prestasis,id',
         ]);
 
         unset($validated['picture']);

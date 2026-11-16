@@ -28,6 +28,8 @@ Route::post('/prestasi', [PrestasiController::class, 'store'])->name('prestasi.s
 Route::get('/prestasi/edit/{id}', [PrestasiController::class, 'edit'])->name('prestasi.edit');
 Route::put('/prestasi/{id}', [PrestasiController::class, 'update'])->name('prestasi.update');
 Route::delete('/prestasi/{id}', [PrestasiController::class, 'destroy'])->name('prestasi.destroy');
+Route::get('/daftar-prestasi', [PrestasiController::class, 'daftar'])->name('prestasi.daftar');
+Route::get('/detail-prestasi/{slug}', [PrestasiController::class, 'detail'])->name('prestasi.detail');
 
 Route::resource('users', UserController::class)->except(['show']);
 Route::resource('gallery', GalleryController::class)->except(['show']);

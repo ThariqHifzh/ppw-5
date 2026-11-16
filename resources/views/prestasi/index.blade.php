@@ -87,6 +87,12 @@
                     </div>
 
                     <div class="card-footer d-flex gap-2">
+
+                        @if ($prestasi->prestasi_seo)
+                            <a href="{{ route('prestasi.detail', $prestasi->prestasi_seo) }}"
+                            class="btn btn-sm btn-info">Galeri</a>
+                        @endif
+
                         <a href="{{ route('prestasi.edit', $prestasi->id) }}"
                            class="btn btn-sm btn-warning">Edit</a>
 
