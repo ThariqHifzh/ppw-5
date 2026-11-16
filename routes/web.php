@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PrestasiController;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\GalleryController;
 
 Auth::routes([
     'register' => false,
@@ -29,5 +30,6 @@ Route::put('/prestasi/{id}', [PrestasiController::class, 'update'])->name('prest
 Route::delete('/prestasi/{id}', [PrestasiController::class, 'destroy'])->name('prestasi.destroy');
 
 Route::resource('users', UserController::class)->except(['show']);
+Route::resource('gallery', GalleryController::class)->except(['show']);
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
