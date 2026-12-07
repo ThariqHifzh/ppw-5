@@ -1,0 +1,422 @@
+/* ==============================
+   RESET DAN DASAR HALAMAN
+============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 30px;
+    font-family: Arial, sans-serif;
+    color: #222;
+    background: white;
+}
+
+.container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+h2 {
+    margin: 0 0 15px;
+    font-size: 22px;
+}
+
+
+/* ==============================
+   HEADER
+============================== */
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+
+/* ==============================
+   TOMBOL
+============================== */
+
+button,
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    background: #711eff;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-tambah {
+    background: #1a7f37;
+}
+
+.btn-reset {
+    background: #711eff;
+}
+
+.btn-edit {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 3px;
+    background: #ffc107;
+    color: #000;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.btn-hapus {
+    padding: 5px 10px;
+    border-radius: 3px;
+    background: #dc3545;
+    color: #fff;
+    font-size: 12px;
+}
+
+button:hover,
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn-edit:hover,
+.btn-hapus:hover {
+    opacity: 0.85;
+}
+
+
+/* ==============================
+   NOTIFIKASI
+============================== */
+
+.alert,
+.alert-message {
+    padding: 12px 15px;
+    margin-bottom: 16px;
+    border: 1px solid #627f1a;
+    background: #e6f4ea;
+    color: #222;
+    overflow-wrap: anywhere;
+}
+
+.alert-message {
+    border-color: #c3e6cb;
+    background: #d4edda;
+    color: #155724;
+}
+
+.alert-error {
+    border-color: #c62828;
+    background: #fdecec;
+}
+
+
+/* ==============================
+   PENCARIAN DAN FILTER
+============================== */
+
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input,
+select {
+    min-height: 36px;
+    padding: 8px 10px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    background: white;
+    color: #222;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+input {
+    width: 300px;
+    max-width: 100%;
+}
+
+select {
+    min-width: 200px;
+    max-width: 100%;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #711eff;
+    outline-offset: 1px;
+}
+
+
+/* ==============================
+   TABEL PRESTASI
+============================== */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    border-radius: 8px;
+}
+
+th,
+td {
+    padding: 12px 10px;
+    border: 1px solid #aaaaaa;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background: #eaeaea;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+td {
+    line-height: 1.5;
+}
+
+tbody tr:hover {
+    background: #f7f5fa;
+}
+
+.aksi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.aksi form {
+    display: inline-flex;
+    margin: 0;
+}
+
+
+/* ==============================
+   TOTAL DATA DAN PAGINATION
+============================== */
+
+.table-footer {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    margin-top: 20px;
+}
+
+.total-data {
+    font-size: 14px;
+    color: #333;
+}
+
+
+.pagination nav p,
+.pagination nav > div:first-child {
+    display: none !important;
+}
+
+/* Hilangkan border bawaan kotak pagination */
+.pagination nav span.relative.z-0.inline-flex {
+    box-shadow: none !important;
+    gap: 8px; /* Jarak antar angka */
+}
+
+/* Gaya dasar untuk angka dan kotak panah */
+.pagination nav a,
+.pagination nav span[aria-disabled],
+.pagination nav span[aria-current] > span {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0 !important;
+    border: none !important; /* Hilangkan garis pinggir */
+    background: transparent;
+    color: #8c92a4;
+    border-radius: 6px !important;
+    text-decoration: none;
+    font-size: 14px;
+    box-shadow: none !important;
+}
+
+/* Ukuran panah SVG */
+.pagination nav svg {
+    width: 14px;
+    height: 14px;
+}
+
+
+.pagination nav a[rel="prev"],
+.pagination nav span[aria-disabled="true"] {
+    background-color: #f8f9fc !important;
+    color: #711eff;
+}
+
+/* Kotak panah Next (kanan) dengan aksen ungu */
+.pagination nav a[rel="next"] {
+    background-color: #f4f0ff !important;
+    color: #711eff !important;
+}
+
+/* Efek saat angka dilewati mouse */
+.pagination nav a:hover {
+    background-color: #f8f9fc !important;
+    color: #333 !important;
+}
+
+/* Angka halaman yang sedang aktif */
+.pagination nav span[aria-current="page"] > span {
+    background-color: transparent !important;
+    color: #333 !important;
+    font-weight: bold;
+}
+
+
+/* ==============================
+   DATA KOSONG
+============================== */
+
+.empty {
+    margin-top: 10px;
+    padding: 12px 15px;
+    border: 1px solid #aaa;
+    background: #f5f5f5;
+}
+
+
+/* ==============================
+   STATISTIK
+============================== */
+
+.statistics {
+    margin-top: 36px;
+}
+
+.statistics-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.stat-card {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    background: #f5f5f5;
+}
+
+.stat-title {
+    margin: 0 0 10px;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.stat-value {
+    margin: 0;
+    color: #222;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   RESPONSIVE TABLET DAN MOBILE
+============================== */
+
+@media (max-width: 700px) {
+    body {
+        margin: 20px 15px;
+    }
+
+    .top-bar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .filter-form {
+        align-items: stretch;
+    }
+
+    .filter-form input {
+        width: 100%;
+    }
+
+    .filter-form select {
+        flex: 1;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .filter-form button,
+    .filter-form .btn {
+        flex: 1;
+    }
+
+    .table-wrapper table {
+        min-width: 750px;
+    }
+
+    .table-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .statistics-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 400px) {
+    body {
+        margin: 15px 10px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .statistics-container {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+}

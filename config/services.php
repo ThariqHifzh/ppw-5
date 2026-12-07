@@ -8,7 +8,7 @@ return [
     |--------------------------------------------------------------------------
     |
     | This file is for storing the credentials for third party services such
-    | as Resend, Postmark, AWS, and more. This file provides the de facto
+    | as Mailgun, Postmark, AWS and more. This file provides the de facto
     | location for this type of information, allowing packages to have
     | a conventional file to locate the various service credentials.
     |
@@ -31,8 +31,17 @@ return [
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
-            'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
+            'channel' => env('SLACK_BOT_USER_OAUTH_CHANNEL'),
         ],
+    ],
+
+    // ===== Login Google (SSO) - ditambahkan di praktikum ini =====
+    'google' => [
+        'client_id'      => env('GOOGLE_CLIENT_ID'),
+        'client_secret'  => env('GOOGLE_CLIENT_SECRET'),
+        'redirect'       => env('GOOGLE_REDIRECT_URI'),
+        // Dipakai di Tugas 2 (batas domain email kampus)
+        'allowed_domain' => env('GOOGLE_ALLOWED_DOMAIN', 'mail.ugm.ac.id'),
     ],
 
 ];
