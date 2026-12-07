@@ -5,11 +5,14 @@ use App\Http\Controllers\PrestasiController;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\GoogleController;
+use App\Http\Controllers\NotifikasiController;
 
 Auth::routes([
     'register' => false,
     'reset'    => false,
 ]);
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -33,5 +36,16 @@ Route::get('/detail-prestasi/{slug}', [PrestasiController::class, 'detail'])->na
 
 Route::resource('users', UserController::class)->except(['show']);
 Route::resource('gallery', GalleryController::class)->except(['show']);
+
+// Login Google: hanya untuk tamu (belum login)
+Route::middleware('guest')->group(function () {
+    Route::get('/auth/google', [GoogleController::class, 'redirect'])->name('google.redirect');
+    Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name('google.callback');
+});
+
+// Notifikasi: wajib login
+Route::post('/notifikasi/baca-semua', [NotifikasiController::class, 'bacaSemua'])
+    ->middleware('auth')
+    ->name('notifikasi.baca');
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

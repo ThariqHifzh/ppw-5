@@ -65,6 +65,13 @@
               <h4 class="mb-2">Selamat Datang di Pusat Kelola Prestasi KMID</h4>
               <p class="mb-4">Silakan login untuk mengelola data prestasi</p>
 
+              @if (session('error'))
+                <div class="alert alert-danger" role="alert">{{ session('error') }}</div>
+              @endif
+              @if (session('success'))
+                <div class="alert alert-success" role="alert">{{ session('success') }}</div>
+              @endif
+
               <form id="formAuthentication" class="mb-3" action="{{ route('login') }}" method="POST">
                 @csrf
 
@@ -93,6 +100,16 @@
                   <button class="btn btn-primary d-grid w-100" type="submit">Login</button>
                 </div>
               </form>
+
+              <div class="divider my-4">
+                <div class="divider-text">atau</div>
+              </div>
+
+              <a href="{{ route('google.redirect') }}"
+                class="btn btn-outline-secondary w-100 d-flex align-items-center justify-content-center gap-2">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" alt="Google">
+                Login dengan Google
+              </a>
 
             </div>
           </div>

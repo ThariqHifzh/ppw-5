@@ -23,6 +23,9 @@ class HomeController extends Controller
      */
     public function index()
     {
-        return view('home');
+        $user       = auth()->user();
+        $notifikasi = $user->notifications()->latest()->take(10)->get();
+
+        return view('home', compact('user', 'notifikasi'));
     }
 }
